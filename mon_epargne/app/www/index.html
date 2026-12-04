@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon Épargne</title>
+<style>
+/* ============================================================
+   1. VARIABLES ET THÈME GÉNÉRAL
+   ============================================================ */
+
+:root {
+    --bg: #f2f6fb;
+    --panel: #ffffff;
+    --text: #192b43;
+    --muted: #718096;
+
+    --primary: #4169e1;
+    --green: #138a68;
+    --red: #c44747;
+
+    --border: #e3eaf3;
+    --shadow: 0 10px 28px #20385b12;
+}
+
+/* ============================================================
+   2. RÈGLES GÉNÉRALES
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        radial-gradient(
+            ellipse at 8% 0%,
+            #e5efff 0,
+            transparent 36%
+        ),
+        linear-gradient(
+            180deg,
+            #f7f9fc,
+            #edf3f8
+        );
+}
+
+/* ============================================================
+   3. EN-TÊTE
+   ============================================================ */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 25px 5%;
+
+    color: white;
+    background: linear-gradient(
+        115deg,
+        #142c50,
+        #244d78 58%,
+        #267d83
+    );
+
+    box-shadow: 0 8px 26px #18355324;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 27px;
+    letter-spacing: -0.6px;
+}
+
+header span {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* ============================================================
+   4. STRUCTURE PRINCIPALE
+   ============================================================ */
+
+main {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 18px 50px;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* ============================================================
+   5. CHAMPS DE SAISIE
+   ============================================================ */
+
+select,
+input,
+textarea,
+button {
+    padding: 11px 12px;
+    border-radius: 9px;
+    font: inherit;
+}
+
+select,
+input,
+textarea {
+    width: 100%;
+    min-width: 0;
+
+    color: var(--text);
+    background: white;
+    border: 1px solid var(--border);
+}
+
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid #4169e122;
+    border-color: #7896ed;
+}
+
+.field label {
+    display: block;
+    margin: 0 0 6px;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.field button {
+    width: 100%;
+    min-height: 42px;
+}
+
+.toolbar select {
+    max-width: 350px;
+}
+
+/* ============================================================
+   6. BOUTONS
+   ============================================================ */
+
+button {
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #4169e1,
+        #3155bd
+    );
+
+    border: 0;
+    cursor: pointer;
+    font-weight: 650;
+
+    box-shadow: 0 3px 8px #315ee722;
+
+    transition:
+        transform 0.15s ease,
+        filter 0.15s ease;
+}
+
+button:hover {
+    filter: brightness(0.97);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    filter: none;
+}
+
+button.secondary {
+    color: #3155ad;
+    background: #edf2ff;
+    box-shadow: none;
+}
+
+button.danger {
+    color: #a42e2e;
+    background: #fff0ef;
+    box-shadow: none;
+}
+
+button.green {
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #159b75,
+        #087454
+    );
+}
+
+/* Bouton de modification de description */
+
+#editDescriptionButton {
+    width: auto;
+    min-height: 0;
+    flex-shrink: 0;
+
+    margin: 0;
+    padding: 7px 12px;
+
+    font-size: 12px;
+    line-height: 1.2;
+
+    border-radius: 8px;
+}
+
+/* ============================================================
+   7. CARTES DE SYNTHÈSE
+   ============================================================ */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(190px, 1fr)
+    );
+
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 112px;
+    padding: 20px;
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+}
+
+.card::after {
+    position: absolute;
+    top: -40px;
+    right: -30px;
+
+    width: 110px;
+    height: 110px;
+
+    content: "";
+    background: #ffffff66;
+    border-radius: 50%;
+}
+
+.card:nth-child(1) {
+    background: linear-gradient(
+        135deg,
+        #ddf5eb,
+        #ffffff 82%
+    );
+    border-color: #ccece1;
+}
+
+.card:nth-child(2) {
+    background: linear-gradient(
+        135deg,
+        #e5edff,
+        #ffffff 82%
+    );
+    border-color: #d6e1ff;
+}
+
+.card:nth-child(3) {
+    background: linear-gradient(
+        135deg,
+        #fff0dc,
+        #ffffff 82%
+    );
+    border-color: #f3e2c7;
+}
+
+.card small {
+    display: block;
+    margin-bottom: 9px;
+
+    color: var(--muted);
+    font-weight: 650;
+}
+
+.card strong {
+    font-size: 27px;
+    letter-spacing: -0.7px;
+}
+
+/* ============================================================
+   8. PANNEAUX ET SECTIONS
+   ============================================================ */
+
+.panel {
+    margin-bottom: 18px;
+    padding: 20px;
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.panel:hover {
+    border-color: #d5dfed;
+    box-shadow: 0 12px 30px #20385b16;
+}
+
+.panel h2 {
+    margin: 0 0 15px;
+    font-size: 18px;
+}
+
+/* En-tête des panneaux */
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 15px;
+}
+
+.panel-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0;
+}
+
+/* Icône de section */
+
+.section-emoji {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 36px;
+
+    width: 36px;
+    height: 36px;
+
+    font-size: 18px;
+    background: #edf3ff;
+    border-radius: 12px;
+}
+
+/* Contenu des panneaux */
+
+.panel-body {
+    display: block;
+    overflow: visible;
+}
+
+/* Réduction des panneaux */
+
+.collapse-toggle {
+    flex: 0 0 auto;
+    width: auto;
+
+    padding: 8px 12px;
+
+    color: #34527c;
+    background: #eef3fb;
+    border: 1px solid #e0e8f2;
+
+    font-size: 12px;
+    box-shadow: none;
+}
+
+.panel.is-collapsed {
+    padding-bottom: 17px;
+}
+
+.panel.is-collapsed > .panel-heading {
+    margin-bottom: 0;
+}
+
+.panel.is-collapsed > .panel-body,
+.panel-body[hidden] {
+    display: none !important;
+}
+
+/* ============================================================
+   9. GRILLES ET FORMULAIRES
+   ============================================================ */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(210px, 1fr)
+    );
+
+    gap: 12px;
+    align-items: end;
+}
+
+/* ============================================================
+   10. COMPTES
+   ============================================================ */
+
+.account {
+    margin: 11px 0;
+    padding: 17px;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #fbfdff
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    box-shadow: 0 4px 14px #20385b08;
+}
+
+.account-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.account h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.account .balance {
+    margin-top: 12px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ============================================================
+   11. SOLDES ET INDICATEURS
+   ============================================================ */
+
+.positive {
+    color: var(--green);
+}
+
+.negative,
+.negative-balance {
+    color: var(--red) !important;
+}
+
+.positive-balance {
+    color: var(--text);
+}
+
+/* ============================================================
+   12. TEXTES ET BADGES
+   ============================================================ */
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.tag {
+    display: inline-block;
+
+    margin-left: 4px;
+    padding: 4px 8px;
+
+    color: #3453a0;
+    background: #edf1fb;
+    border-radius: 20px;
+
+    font-size: 11px;
+}
+
+/* Lien vers les comptes des membres */
+
+.member-account-link {
+    display: inline;
+
+    margin-left: 6px;
+    padding: 0;
+
+    color: var(--primary);
+    background: none;
+    border: 0;
+
+    font: inherit;
+    font-weight: 650;
+
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    cursor: pointer;
+}
+
+.member-account-link:hover {
+    opacity: 0.75;
+}
+
+/* ============================================================
+   13. ACTIONS
+   ============================================================ */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+
+    margin-top: 12px;
+}
+
+.actions button {
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+/* Actions des groupes */
+
+.group-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.group-actions button {
+    width: auto;
+    min-height: 0;
+
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+/* ============================================================
+   14. MEMBRES
+   ============================================================ */
+
+.member-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.member-row:last-child {
+    border-bottom: 0;
+}
+
+.member-row button {
+    padding: 7px 9px;
+    font-size: 12px;
+}
+
+/* Erreurs liées aux membres */
+
+#memberError {
+    margin-top: 10px;
+    padding: 10px 12px;
+
+    color: var(--red);
+    background: #fff0ef;
+
+    border: 1px solid #f1cccc;
+    border-radius: 9px;
+
+    font-size: 14px;
+}
+
+#memberError:empty {
+    display: none;
+}
+
+/* ============================================================
+   15. TABLEAUX
+   ============================================================ */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 11px 8px;
+    text-align: left;
+
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* ============================================================
+   16. FILTRES
+   ============================================================ */
+
+.filter-panel {
+    margin: 14px 0 17px;
+    padding: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #f3f7ff,
+        #f7fbff
+    );
+
+    border: 1px solid #e1e9f6;
+    border-radius: 13px;
+}
+
+.filter-panel h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(155px, 1fr)
+    );
+
+    gap: 10px;
+}
+
+.filter-grid label {
+    display: block;
+    margin-bottom: 5px;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.filter-grid input,
+.filter-grid select {
+    padding: 9px;
+    font-size: 13px;
+}
+
+/* ============================================================
+   17. DESCRIPTION DES GROUPES
+   ============================================================ */
+
+.group-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin: 15px 0;
+}
+
+.group-description {
+    margin-top: -8px;
+    margin-bottom: 15px;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+
+    white-space: pre-wrap;
+}
+
+/* Éditeur de description */
+
+.description-editor {
+    display: block;
+
+    margin-bottom: 18px;
+    padding: 15px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.description-editor textarea {
+    margin-bottom: 10px;
+}
+
+.description-editor .actions {
+    margin-top: 0;
+}
+
+.description-editor #descriptionForm {
+    margin-top: 14px;
+}
+
+/* ============================================================
+   18. HISTORIQUE
+   ============================================================ */
+
+.history-details {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* ============================================================
+   19. ÉCRAN D'ACCUEIL
+   ============================================================ */
+
+.welcome {
+    max-width: 650px;
+    margin: 35px auto;
+}
+
+.welcome .panel {
+    padding: 22px;
+}
+
+.welcome-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.welcome-actions select {
+    flex: 1 1 240px;
+    max-width: none;
+}
+
+.welcome-actions button {
+    min-height: 44px;
+}
+
+/* ============================================================
+   20. MESSAGES ET ÉTATS
+   ============================================================ */
+
+#message {
+    font-size: 14px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+#message.error {
+    color: var(--red);
+    background: #fff0ef;
+    
+    border: 1px solid #f1cccc;
+    border-radius: 9px;
+}
+
+#message.success {
+    color: var(--green);
+    background: #edf8ef;
+    
+    border: 1px solid #c9e6ce;
+    border-radius: 9px;
+}
+
+.empty {
+    padding: 20px 0;
+
+    color: var(--muted);
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ============================================================
+   21. PIED DE PAGE
+   ============================================================ */
+
+footer {
+    padding: 20px;
+
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ============================================================
+   22. TABLEAU DE BORD GRAPHIQUE
+   ============================================================ */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.chart-panel {
+    min-width: 0;
+    padding: 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.chart-panel h3 {
+    margin: 0 0 15px;
+    font-size: 15px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+}
+
+.chart-empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+}
+
+/* ============================================================
+   23. RESPONSIVE : MOBILES ET PETITS ÉCRANS
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 18px;
+    }
+
+    main {
+        margin-top: 15px;
+        padding: 0 12px 35px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .card {
+        min-height: 96px;
+    }
+
+    .card strong {
+        font-size: 22px;
+    }
+
+    th,
+    td {
+        white-space: nowrap;
+    }
+
+    .welcome-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .welcome-actions select,
+    .welcome-actions button {
+        width: 100%;
+        max-width: none;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+    }
+
+    .collapse-toggle {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+    
+        #historyFilterDate {
+        width: 85%;
+        max-width: 85%;
+        min-width: 0;
+        justify-self: start;
+    }
+        #backupList button {
+        max-width: 100%;
+        box-sizing: border-box;
+        white-space: normal;
+    }
+
+        #backupList {
+        overflow-wrap: anywhere;
+    }
+}
+
+
+</style>
+</head>
+<body>
+<header><div><h1>🏦 Mon Épargne</h1><span>Gestion de votre épargne en euros</span></div><span>Version 1.0.1</span></header>
+<main>
+<section id="welcomeContent" class="welcome">
+  <div class="panel"><div class="welcome-actions">
+    <select id="groupSelect" aria-label="Choisir un portefeuille"><option value="">Choisir un portefeuille...</option></select>
+    <button id="showArchived" class="secondary" type="button">Voir les portefeuilles archivés</button>
+    <button id="createGroupToggle" type="button">+ Créer un nouveau portefeuille</button>
+  </div></div>
+  <section id="welcomeCreatePanel" class="panel hidden">
+    <h2>Créer un nouveau portefeuille</h2>
+    <form id="welcomeGroupForm" class="grid">
+      <div class="field"><label for="welcomeGroupName">Nom du portefeuille</label><input id="welcomeGroupName" required placeholder="Ex. Famille"></div>
+      <div class="field"><label for="welcomeGroupDescription">Description (facultative)</label><textarea id="welcomeGroupDescription" placeholder="Ex. Épargne familiale, projets et vacances"></textarea></div>
+      <div class="field"><button type="submit">Créer le portefeuille</button></div>
+      <div class="field"><button id="cancelCreateGroup" class="secondary" type="button">Annuler</button></div>
+    </form>
+  </section>
+  <section id="backupPanel" class="panel">
+  <h2>Sauvegardes</h2>
+
+  <p class="muted">
+    Protégez les données de vos portefeuilles et de vos comptes.
+  </p>
+
+  <button id="backupButton" class="green" type="button">
+    Sauvegarder maintenant
+  </button>
+
+  <p id="backupStatus" class="muted" role="status">
+    Aucune sauvegarde effectuée depuis l'ouverture de cette page.
+  </p>
+
+  <hr>
+
+  <h3>Historique des sauvegardes</h3>
+
+  <p class="muted">
+    Sélectionne une sauvegarde pour restaurer tes données.
+  </p>
+
+  <div id="backupList">
+    Chargement des sauvegardes...
+  </div>
+</section>
+</section>
+<div id="appToolbar" class="toolbar hidden">
+  <select id="groupSelectApp" aria-label="Choisir un portefeuille"></select>
+  <button id="showArchivedApp" class="secondary" type="button">Voir les portefeuilles archivés</button>
+  <button id="backHome" class="secondary" type="button">Accueil</button>
+</div>
+<div id="message" role="status"></div>
+<section id="mainContent" class="hidden">
+  <div class="cards">
+    <div class="card"><small>Épargne du portefeuille</small><strong id="totalBalance">0,00 €</strong></div>
+    <div class="card"><small>Nombre de comptes</small><strong id="accountCount">0</strong></div>
+    <div class="card"><small>Nombre de membres</small><strong id="memberCount">0</strong></div>
+  </div>
+  
+  <!-- TABLEAU DE BORD GRAPHIQUE -->
+<section class="panel" id="statisticsPanel">
+    <h2>Statistiques du portefeuille</h2>
+    <p class="muted">Répartition et évolution de votre épargne</p>
+
+    <div class="panel-content">
+        <div class="charts-grid">
+            <section class="chart-panel">
+                <h3>🥧 Répartition par type de compte</h3>
+                <div class="chart-container">
+                    <canvas id="chartAccountTypes"></canvas>
+                </div>
+            </section>
+
+            <section class="chart-panel">
+                <h3>🏦 Répartition de mon épargne par établissement bancaire</h3>
+                <div class="chart-container">
+                    <canvas id="chartAccountShares"></canvas>
+                </div>
+            </section>
+
+            <section class="chart-panel" style="display: none;">
+                <h3>📈 Évolution du montant total de mon épargne</h3>
+                <div class="chart-container">
+                    <canvas id="chartBalances"></canvas>
+                </div>
+            </section>
+
+            <section class="chart-panel">
+                <h3>📈 Évolution cumulée des opérations</h3>
+                <div class="chart-container">
+                    <canvas id="chartEvolution"></canvas>
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+
+  <div class="group-heading"><h2 id="groupTitle">Mon portefeuille</h2></div>
+  <div id="groupDescription" class="group-description hidden"></div>
+  <section class="description-editor">
+    <div class="group-actions">
+      <button id="editDescriptionButton" class="secondary" type="button">Modifier la description</button>
+      <button id="archiveButton" class="danger" type="button">Archiver le portefeuille</button>
+      <button id="deleteGroupButton" class="danger" type="button">Supprimer le portefeuille</button>
+    </div>
+    <form id="descriptionForm" class="hidden">
+      <div class="field"><label for="editGroupDescription">Description du portefeuille</label><textarea id="editGroupDescription" placeholder="Décrivez ce portefeuille..."></textarea></div>
+      <div class="actions"><button type="submit">Enregistrer la description</button><button id="cancelDescription" class="secondary" type="button">Annuler</button></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2 id="memberSectionTitle">Membres du portefeuille</h2>
+    <div id="memberList" class="muted"></div>
+    <h2 style="margin-top:22px">Ajouter un membre</h2>
+    <form id="memberForm" class="grid">
+      <div class="field"><label for="memberName">Nom du membre</label><input id="memberName" required placeholder="Prénom ou nom"></div>
+      <div class="field"><label for="memberDescription">Description (facultative)</label><textarea id="memberDescription" placeholder="Ex. Enfant, conjoint, personne de référence..."></textarea></div>
+      <div class="field"><button type="submit">Ajouter le membre</button></div>
+    </form>
+    <div id="memberError" role="alert"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Créer un compte</h2>
+    <form id="accountForm" class="grid">
+      <div class="field"><label for="accountPreset">Type de compte</label>
+        <select id="accountPreset">
+          <optgroup label="Épargne réglementée"><option value="Livret A">Livret A</option><option value="LDDS">LDDS</option><option value="LEP">LEP</option><option value="Livret Jeune">Livret Jeune</option><option value="CEL">CEL</option><option value="PEL">PEL</option></optgroup>
+          <optgroup label="Épargne bancaire"><option value="Livret bancaire">Livret bancaire</option><option value="Compte sur livret">Compte sur livret</option><option value="Livret boosté">Livret boosté</option><option value="Compte à terme">Compte à terme</option><option value="Super livret">Super livret</option></optgroup>
+          <optgroup label="Comptes courants"><option value="Compte courant">Compte courant</option><option value="Compte joint">Compte joint</option><option value="Compte professionnel">Compte professionnel</option><option value="Compte espèces">Compte espèces</option></optgroup>
+          <optgroup label="Placements"><option value="Assurance vie">Assurance vie</option><option value="PEA">PEA</option><option value="Compte-titres">Compte-titres</option><option value="PER">PER</option></optgroup>
+          <option value="custom">Autre compte (personnalisé)</option>
+        </select>
+      </div>
+      <div class="field"><label for="accountName">Nom du compte</label><input id="accountName" required value="Livret A" placeholder="Ex. Livret A de Marie"></div>
+      <div class="field"><label for="accountNumber">Numéro de compte (facultatif)</label><input id="accountNumber" placeholder="Numéro de compte"></div>
+      <div class="field"><label for="bankName">Nom de la banque (facultatif)</label><input id="bankName" placeholder="Ex. Crédit Agricole"></div>
+      <div class="field"><label for="accountType">Type de détention</label><select id="accountType"><option value="personal">Compte personnel</option><option value="shared">Compte commun</option></select></div>
+      <div class="field" id="ownerField"><label for="accountOwner">Propriétaire</label><select id="accountOwner"></select></div>
+      <div class="field"><label for="interestRate">Taux annuel indicatif (%)</label><input id="interestRate" type="number" min="0" max="100" step="0.01" value="0"></div>
+      <div class="field"><label for="initialDeposit">Versement initial (€)</label><input id="initialDeposit" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field">
+        <label for="accountCeiling">Plafond du compte (€) — (facultatif)</label>
+        <input id="accountCeiling" type="number" min="0" step="0.01" placeholder="Aucun plafond">
+      </div>
+      <div class="field"><button type="submit">Créer le compte</button></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2 id="accountSectionTitle">Les comptes du portefeuille</h2>
+    <div class="filter-panel">
+      <h3>Filtres des comptes</h3>
+      <div class="filter-grid">
+        <div><label for="filterProductType">Type de compte</label><select id="filterProductType"><option value="">Tous</option></select></div>
+        <div><label for="filterAccountName">Nom du compte</label><input id="filterAccountName" placeholder="Rechercher un nom"></div>
+        <div><label for="filterAccountNumber">Numéro de compte</label><input id="filterAccountNumber" placeholder="Rechercher un numéro"></div>
+        <div><label for="filterBank">Banque</label><input id="filterBank" placeholder="Rechercher une banque"></div>
+        <div><label for="filterHoldingType">Type de détention</label><select id="filterHoldingType"><option value="">Tous</option><option value="personal">Personnel</option><option value="shared">Commun</option></select></div>
+        <div><label for="filterOwner">Propriétaire</label><select id="filterOwner"><option value="">Tous</option></select></div>
+      </div>
+    </div>
+    <div id="accountList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Effectuer un virement</h2>
+    <form id="transferForm" class="grid">
+      <div class="field"><label for="sourceAccount">Compte de départ</label><select id="sourceAccount" required></select></div>
+      <div class="field"><label for="targetAccount">Compte d'arrivée</label><select id="targetAccount" required></select></div>
+      <div class="field"><label for="transferAmount">Montant (€)</label><input id="transferAmount" type="number" min="0.01" step="0.01" required></div>
+      <div class="field"><label for="transferNote">Motif (facultatif)</label><input id="transferNote" placeholder="Motif du virement"></div>
+      <div class="field"><button id="submitTransfer" type="submit">Valider le virement</button></div>
+    </form>
+    <p class="muted">Le compte de départ appartient toujours au portefeuille sélectionné. Le compte d'arrivée peut appartenir à un autre portefeuille actif. Les portefeuilles archivés doivent être restaurés avant utilisation.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Historique des opérations</h2>
+    <div class="filter-panel">
+      <h3>Filtres de l’historique</h3>
+      <div class="filter-grid">
+        <div><label for="historyFilterDate">Date</label><input id="historyFilterDate" type="date"></div>
+        <div><label for="historyFilterAccount">Compte</label><input id="historyFilterAccount" placeholder="Nom du compte"></div>
+        <div><label for="historyFilterKind">Type d’opération</label><select id="historyFilterKind"><option value="">Tous</option><option value="deposit">Dépôt</option><option value="withdrawal">Retrait</option><option value="transfer_in">Virement reçu</option><option value="transfer_out">Virement envoyé</option></select></div>
+        <div><label for="historyFilterAmount">Montant (€)</label><input id="historyFilterAmount" type="number" step="0.01" placeholder="Montant exact"></div>
+        <div><label for="historyFilterNote">Motif</label><input id="historyFilterNote" placeholder="Rechercher un motif"></div>
+        <div><label for="historyFilterMember">Membre</label><input id="historyFilterMember" placeholder="Nom du membre"></div>
+        <div><label for="historyFilterBank">Banque</label><input id="historyFilterBank" placeholder="Nom de la banque"></div>
+        <div><label for="historyFilterNumber">Numéro de compte</label><input id="historyFilterNumber" placeholder="Numéro de compte"></div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Compte</th><th>Opération</th><th>Montant</th><th>Motif</th></tr></thead>
+        <tbody id="historyList"></tbody>
+      </table>
+    </div>
+  </section>
+
+</section>
+
+<section id="archivedContent" class="panel hidden"><h2>Portefeuilles archivés</h2><div id="archivedList"></div></section>
+</main>
+<footer>Mon Épargne · Données enregistrées sur votre serveur Home Assistant</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const $ = id => document.getElementById(id);
+let state = {groups:[],members:[],accounts:[],transactions:[]};
+let selectedGroup = null;
+let archivedMode = false;
+
+const euro = cents => (Number(cents || 0) / 100).toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const textMatch = (value, query) => String(value ?? "").toLocaleLowerCase("fr-FR").includes(String(query ?? "").trim().toLocaleLowerCase("fr-FR"));
+
+function message(text,type="success"){
+  $("message").textContent=text;$("message").className=text?type:"";
+  if(text)setTimeout(()=>{$("message").textContent="";$("message").className="";},5000);
+}
+async function api(path,method="GET",body=null){
+  const options={method,headers:{}};
+  if(body!==null){options.headers["Content-Type"]="application/json";options.body=JSON.stringify(body);}
+  const endpoint=path.replace(/^\/+/,"");
+  const response=await fetch(endpoint,options);
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"Erreur HTTP "+response.status);
+  return data;
+}
+async function refresh(){try{state=await api("/api/state");render();}catch(error){message("Impossible de charger les données : "+error.message,"error");}}
+function currentGroup(){return state.groups.find(g=>g.id===Number(selectedGroup))||null;}
+function groupAccounts(groupId){return state.accounts.filter(a=>Number(a.group_id)===Number(groupId));}
+function groupMembers(groupId){return state.members.filter(m=>Number(m.group_id)===Number(groupId));}
+function showWelcome(){
+  archivedMode=false;selectedGroup=null;
+  $("welcomeContent").classList.remove("hidden");$("appToolbar").classList.add("hidden");$("mainContent").classList.add("hidden");$("archivedContent").classList.add("hidden");$("welcomeCreatePanel").classList.add("hidden");
+  $("groupSelect").value="";$("message").textContent="";$("message").className="";
+  $("backupPanel").classList.remove("hidden");
+}
+function showApplication(){$("welcomeContent").classList.add("hidden");$("appToolbar").classList.remove("hidden");$("mainContent").classList.remove("hidden");$("archivedContent").classList.add("hidden");$("backupPanel").classList.add("hidden");}
+
+function setSelectOptions(select, values, firstLabel="Tous"){
+  const previous=select.value;
+  select.innerHTML=`<option value="">${firstLabel}</option>`+values.map(v=>`<option value="${escapeHtml(v.value)}">${escapeHtml(v.label)}</option>`).join("");
+  if(values.some(v=>String(v.value)===previous))select.value=previous;
+}
+function renderAccountFilters(accounts,members){
+  const products=[...new Set(accounts.map(a=>String(a.product_type || a.name || "").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
+  setSelectOptions($("filterProductType"),products.map(v=>({value:v,label:v})));
+  const owners=[...new Map(members.map(m=>[String(m.id),{value:m.id,label:m.name}])).values()];
+  setSelectOptions($("filterOwner"),owners);
+}
+function getFilteredAccounts(accounts){
+  return accounts.filter(a=>{
+    const owner=a.member_name||state.members.find(m=>Number(m.id)===Number(a.member_id))?.name||"";
+    return (! $("filterProductType").value || String(a.product_type||a.name||"")===$("filterProductType").value)
+      && textMatch(a.name,$("filterAccountName").value)
+      && textMatch(a.account_number,$("filterAccountNumber").value)
+      && textMatch(a.bank_name,$("filterBank").value)
+      && (!$("filterHoldingType").value || a.account_type===$("filterHoldingType").value)
+      && (!$("filterOwner").value || String(a.member_id||"")===$("filterOwner").value || owner===$("filterOwner").selectedOptions[0]?.textContent);
+  });
+}
+
+
+function setupCollapsiblePanels() {
+
+    const panels = document.querySelectorAll(
+        '#mainContent section.panel, #backupPanel'
+    );
+
+    panels.forEach((panel) => {
+
+        if (panel.dataset.collapsibleReady === 'true') return;
+
+        const heading = panel.querySelector(':scope > h2, :scope > h3');
+
+        if (!heading) return;
+
+        panel.dataset.collapsibleReady = 'true';
+
+        const title = heading.textContent.trim().toLowerCase();
+
+        let emoji = '📁';
+
+        if (panel.id === 'backupPanel' || title.includes('sauvegarde')) {
+            emoji = '💾';
+        } else if (title.includes('statistique')) {
+            emoji = '📊';
+        } else if (title.includes('groupe') || title.includes('membre')) {
+            emoji = '👥';
+        } else if (title.includes('ajout')) {
+            emoji = '➕';
+        } else if (title.includes('compte') || title.includes('banque')) {
+            emoji = '🏦';
+        } else if (title.includes('virement') || title.includes('transfert')) {
+            emoji = '🔁';
+        } else if (title.includes('opération') || title.includes('historique')) {
+            emoji = '🧾';
+        }
+
+        // Création de l'en-tête
+        const header = document.createElement('div');
+        header.className = 'panel-heading';
+
+        const titleContainer = document.createElement('div');
+        titleContainer.className = 'panel-title';
+
+        const icon = document.createElement('span');
+        icon.className = 'section-emoji';
+        icon.textContent = emoji;
+
+        titleContainer.appendChild(icon);
+        titleContainer.appendChild(heading);
+
+        // Bouton développer / réduire
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'collapse-toggle';
+
+        const symbol = document.createElement('span');
+        symbol.className = 'collapse-symbol';
+        symbol.textContent = '+';
+
+        const label = document.createElement('span');
+        label.textContent = 'Développer';
+
+        button.appendChild(symbol);
+        button.appendChild(label);
+
+        header.appendChild(titleContainer);
+        header.appendChild(button);
+
+        // Création du contenu
+        const body = document.createElement('div');
+        body.className = 'panel-body';
+
+        Array.from(panel.children).forEach(child => {
+            if (child !== heading) {
+                body.appendChild(child);
+            }
+        });
+
+        panel.insertBefore(header, panel.firstChild);
+        panel.appendChild(body);
+
+        // Fermeture initiale
+        body.hidden = true;
+        panel.classList.add('is-collapsed');
+
+        button.setAttribute('aria-expanded', 'false');
+
+        // Action du bouton
+        button.addEventListener('click', () => {
+
+            const shouldExpand = body.hidden;
+
+            body.hidden = !shouldExpand;
+            panel.classList.toggle('is-collapsed', !shouldExpand);
+
+            symbol.textContent = shouldExpand ? '−' : '+';
+            label.textContent = shouldExpand ? 'Réduire' : 'Développer';
+
+            button.setAttribute(
+                'aria-expanded',
+                String(shouldExpand)
+            );
+        });
+    });
+}
+
+
+/* ============================================================
+   GRAPHIQUES DU PORTEFEUILLE
+   ============================================================ */
+
+let portfolioCharts = {};
+
+function destroyPortfolioCharts() {
+    Object.values(portfolioCharts).forEach(chart => {
+        if (chart) chart.destroy();
+    });
+
+    portfolioCharts = {};
+}
+
+function renderPortfolioCharts(groupId, accounts) {
+
+    destroyPortfolioCharts();
+
+    if (typeof Chart === "undefined") return;
+
+    const colors = [
+        "#4169e1",
+        "#159b75",
+        "#f0a43c",
+        "#bd65c9",
+        "#e45d68",
+        "#39a9b5",
+        "#8296ad",
+        "#8cbd65",
+        "#e18b55",
+        "#6475c5"
+    ];
+
+    const total = accounts.reduce(
+        (sum, account) => sum + Number(account.balance_cents || 0),
+        0
+    );
+
+    const transactions = state.transactions.filter(t => {
+        return accounts.some(
+            account => Number(account.id) === Number(t.account_id)
+        );
+    });
+
+    const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: "bottom",
+                labels: {
+                    padding: 15,
+                    usePointStyle: true
+                }
+            },
+            tooltip: {
+                callbacks: {
+                    label: context => {
+                        const value = Number(context.raw || 0);
+
+                        return context.label + " : " +
+                            value.toLocaleString("fr-FR", {
+                                style: "currency",
+                                currency: "EUR"
+                            });
+                    }
+                }
+            }
+        }
+    };
+
+    // 1. RÉPARTITION PAR TYPE DE COMPTE
+
+    const typeTotals = {};
+
+    accounts.forEach(account => {
+        const type = account.product_type || account.name || "Autre";
+
+        typeTotals[type] =
+            (typeTotals[type] || 0) +
+            Number(account.balance_cents || 0);
+    });
+
+    portfolioCharts.types = new Chart(
+    $("chartAccountTypes"),
+    {
+        type: "doughnut",
+        data: {
+            labels: Object.keys(typeTotals),
+            datasets: [{
+                data: Object.values(typeTotals).map(v => v / 100),
+                backgroundColor: colors,
+                borderWidth: 2,
+                borderColor: "#ffffff"
+            }]
+        },
+        options: {
+            ...commonOptions,
+            cutout: "65%",
+            plugins: {
+                ...commonOptions.plugins,
+                tooltip: {
+                    callbacks: {
+                        label: context => {
+                            const value = Number(context.raw || 0);
+
+                            const percentage = total > 0
+                                ? value / (total / 100) * 100
+                                : 0;
+
+                            return context.label + " : " +
+                                euro(value * 100) + " (" +
+                                percentage.toLocaleString("fr-FR", {
+                                    maximumFractionDigits: 1
+                                }) + " %)";
+                        }
+                    }
+                }
+            }
+        }
+    }
+);
+
+   // 2. RÉPARTITION DE L'ÉPARGNE PAR ÉTABLISSEMENT BANCAIRE
+
+const bankTotals = {};
+
+accounts.forEach(account => {
+
+    const bank = (
+        account.bank_name ||
+        account.bank ||
+        account.institution ||
+        "Banque non renseignée"
+    ).trim();
+
+    bankTotals[bank] =
+        (bankTotals[bank] || 0) +
+        Number(account.balance_cents || 0);
+
+});
+
+const bankLabels = Object.keys(bankTotals);
+
+const bankBalances = Object.values(bankTotals);
+
+const bankTotal = bankBalances.reduce(
+    (sum, balance) => sum + balance,
+    0
+);
+
+portfolioCharts.shares = new Chart(
+    $("chartAccountShares"),
+    {
+        type: "doughnut",
+        data: {
+            labels: bankLabels,
+            datasets: [{
+                data: bankBalances.map(balance => balance / 100),
+                backgroundColor: colors,
+                borderWidth: 2,
+                borderColor: "#ffffff"
+            }]
+        },
+        options: {
+            ...commonOptions,
+            cutout: "65%",
+            plugins: {
+                ...commonOptions.plugins,
+                tooltip: {
+                    callbacks: {
+                        label: context => {
+
+                            const balance = bankBalances[context.dataIndex];
+
+                            const percentage = bankTotal > 0
+                                ? balance / bankTotal * 100
+                                : 0;
+
+                            return context.label + " : " +
+                                euro(balance) + " (" +
+                                percentage.toLocaleString("fr-FR", {
+                                    maximumFractionDigits: 1
+                                }) + " %)";
+
+                        }
+                    }
+                }
+            }
+        }
+    }
+);
+
+   
+   
+// 3. HISTOGRAMME DES SOLDES DES COMPTES
+
+portfolioCharts.balances = new Chart(
+    $("chartBalances"),
+    {
+        type: "bar",
+        data: {
+            labels: accounts.map(account => account.name),
+            datasets: [{
+                label: "Solde",
+                data: accounts.map(account =>
+                    Number(account.balance_cents || 0) / 100
+                ),
+                backgroundColor: colors,
+                borderRadius: 7
+            }]
+        },
+        options: {
+            ...commonOptions,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: value =>
+                            Number(value).toLocaleString("fr-FR") + " €"
+                    }
+                }
+            }
+        }
+    }
+);
+
+
+    // 4. ÉVOLUTION CUMULÉE DES OPÉRATIONS
+
+    const monthly = {};
+
+    transactions.forEach(transaction => {
+        const date = String(transaction.created_at || "").slice(0, 7);
+
+        if (!/^\d{4}-\d{2}$/.test(date)) return;
+
+        if (!monthly[date]) monthly[date] = 0;
+
+        monthly[date] += Number(transaction.amount_cents || 0);
+    });
+
+    const months = Object.keys(monthly).sort();
+
+    let cumulative = 0;
+
+    const evolution = months.map(month => {
+        cumulative += monthly[month];
+        return cumulative / 100;
+    });
+
+    const monthLabels = months.map(month => {
+        const [year, number] = month.split("-");
+
+        return new Date(
+            Number(year),
+            Number(number) - 1,
+            1
+        ).toLocaleDateString("fr-FR", {
+            month: "short",
+            year: "2-digit"
+        });
+    });
+
+    portfolioCharts.evolution = new Chart(
+        $("chartEvolution"),
+        {
+            type: "line",
+            data: {
+                labels: monthLabels,
+                datasets: [{
+                    label: "Variation cumulée",
+                    data: evolution,
+                    borderColor: "#4169e1",
+                    backgroundColor: "#4169e122",
+                    fill: true,
+                    tension: 0.35,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: value =>
+                                Number(value).toLocaleString("fr-FR") + " €"
+                        }
+                    }
+                }
+            }
+        }
+    );
+}
+
+function render(){
+  const groups=state.groups.filter(g=>archivedMode?g.archived:!g.archived);
+  const options='<option value="">Choisir un portefeuille...</option>'+groups.map(g=>`<option value="${g.id}">🏦${escapeHtml(g.name)}</option>`).join("");
+  $("groupSelect").innerHTML=options;$("groupSelectApp").innerHTML=options;
+  if(selectedGroup!==null&&groups.some(g=>Number(g.id)===Number(selectedGroup))){$("groupSelect").value=String(selectedGroup);$("groupSelectApp").value=String(selectedGroup);}
+  else{selectedGroup=null;$("groupSelect").value="";$("groupSelectApp").value="";}
+  $("showArchived").textContent=archivedMode?"Retour aux portefeuilles actifs":"Voir les portefeuilles archivés";
+  $("showArchivedApp").textContent=archivedMode
+  ? "Retour aux portefeuilles actifs"
+  : "Voir les portefeuilles archivés";
+  $("backHome").classList.toggle("hidden", archivedMode);
+  if(archivedMode){$("welcomeContent").classList.add("hidden");$("appToolbar").classList.remove("hidden");$("mainContent").classList.add("hidden");$("archivedContent").classList.remove("hidden");renderArchived();return;}
+  $("archivedContent").classList.add("hidden");
+  if(selectedGroup===null){$("welcomeContent").classList.remove("hidden");$("appToolbar").classList.add("hidden");$("mainContent").classList.add("hidden");$("welcomeCreatePanel").classList.add("hidden");return;}
+  showApplication();
+  const group=currentGroup();if(!group||group.archived){showWelcome();return;}
+  $("groupTitle").textContent=group.name;
+  const description=String(group.description||"").trim();
+  $("groupDescription").textContent=description;$("groupDescription").classList.toggle("hidden",!description);
+  $("editGroupDescription").value=description;$("descriptionForm").classList.add("hidden");$("editDescriptionButton").classList.remove("hidden");
+  const accounts=groupAccounts(group.id),members=groupMembers(group.id);
+  const total=accounts.reduce((sum,a)=>sum+Number(a.balance_cents||0),0);
+  renderPortfolioCharts(group.id, accounts);
+  $("totalBalance").textContent=euro(total);
+  $("totalBalance").className = balanceClass(total);
+  $("accountCount").textContent=accounts.length;
+  $("memberCount").textContent=members.length;
+  $("memberSectionTitle").textContent=members.length===1?"Membre du portefeuille":"Membres du portefeuille";
+  $("accountSectionTitle").textContent=accounts.length===1?"Le compte du portefeuille":"Les comptes du portefeuille";
+  $("memberList").innerHTML=members.length?members.map(m=>{
+    const count=accounts.filter(a=>Number(a.member_id)===Number(m.id)).length;
+    const accountCountLabel=count===0
+      ? `<span class="tag">0 compte</span>`
+      : `<button class="member-account-link" type="button" data-filter-member="${m.id}" aria-label="Afficher les ${count} comptes de ${escapeHtml(m.name)}">${count} compte${count>1?"s":""}</button>`;
+    return `<div class="member-row"><span><strong>${escapeHtml(m.name)}</strong>${m.description?`<span class="history-details">${escapeHtml(m.description)}</span>`:""}${accountCountLabel}</span><button class="danger" data-delete-member="${m.id}" type="button" ${count>0?"disabled title='Supprimez d'abord les comptes de ce membre'":""}>Supprimer</button></div>`;
+  }).join(""):'<p class="muted">Aucun membre pour le moment.</p>';
+  $("ownerField").classList.toggle("hidden",$("accountType").value==="shared");
+  const oldOwner=$("accountOwner").value;
+  $("accountOwner").innerHTML=members.map(m=>`<option value="${m.id}">${escapeHtml(m.name)}</option>`).join("");
+  if(members.some(m=>String(m.id)===oldOwner))$("accountOwner").value=oldOwner;
+  renderAccountFilters(accounts,members);
+  const filteredAccounts=getFilteredAccounts(accounts);
+  $("accountList").innerHTML=filteredAccounts.length?filteredAccounts.map(a=>{
+    const owner=a.member_name?escapeHtml(a.member_name):"Compte commun";
+    const holding=a.account_type==="personal"?"Personnel":"Commun";
+    const product=a.product_type||a.name;
+    const hasCeiling = a.ceiling_cents !== null && a.ceiling_cents !== undefined;
+    const depositBlocked = hasCeiling && Number(a.balance_cents) >= Number(a.ceiling_cents);
+    return `<div class="account"><div class="account-top"><div><h3>${escapeHtml(a.name)}</h3><span class="tag">${escapeHtml(product)}</span><span class="tag">${holding}</span><span class="muted">${owner}</span>${a.bank_name?`<div class="muted">Banque : ${escapeHtml(a.bank_name)}</div>`:""}${a.account_number?`<div class="muted">Numéro de compte : ${escapeHtml(a.account_number)}</div>`:""}</div><div class="muted">Taux indicatif : ${Number(a.interest_rate||0).toLocaleString("fr-FR")}%</div></div><div class="balance ${balanceClass(a.balance_cents)}">${euro(a.balance_cents)}</div>${hasCeiling ? `<div class="muted">Plafond : ${euro(a.ceiling_cents)}</div>` : ""}<div class="actions"><button class="green" data-operation="deposit" data-id="${a.id}"
+  ${depositBlocked ? "disabled title='Plafond du compte atteint'" : ""}>
+  Dépôt
+</button><button class="secondary" data-operation="withdrawal" data-id="${a.id}">Retrait</button><button class="danger" data-delete-account="${a.id}" type="button">Supprimer le compte</button></div></div>`;
+  }).join(""):'<p class="empty">Aucun compte ne correspond aux filtres.</p>';
+  renderTransferOptions();renderHistory(group.id);
+}
+
+
+function renderTransferOptions(){
+  const group=currentGroup();
+  if(!group){$("sourceAccount").innerHTML='<option value="">Aucun portefeuille sélectionné</option>';$("targetAccount").innerHTML='<option value="">Aucun compte disponible</option>';$("submitTransfer").disabled=true;return;}
+  const sourceAccounts=groupAccounts(group.id);
+  const targetAccounts=state.accounts.filter(a=>{const g=state.groups.find(x=>Number(x.id)===Number(a.group_id));return g&&!g.archived;});
+  function option(a){const groupName=a.group_name||state.groups.find(g=>Number(g.id)===Number(a.group_id))?.name||"Portefeuille";const owner=a.member_name||"Compte commun";return `<option value="${a.id}">${escapeHtml(groupName)} — ${escapeHtml(a.name)} — ${escapeHtml(owner)} (${euro(a.balance_cents)})</option>`;}
+  $("sourceAccount").innerHTML=sourceAccounts.length?'<option value="">Choisir le compte de départ...</option>'+sourceAccounts.map(option).join(""):'<option value="">Aucun compte dans ce portefeuille</option>';
+  $("targetAccount").innerHTML=targetAccounts.length?'<option value="">Choisir le compte d’arrivée...</option>'+targetAccounts.map(option).join(""):'<option value="">Aucun compte disponible</option>';
+  updateTransferSelectionOptions();
+}
+function updateTransferSelectionOptions(changedSelect=null){
+  const source=$("sourceAccount"),target=$("targetAccount");
+  if(source.value&&source.value===target.value){if(changedSelect===source)target.value="";else source.value="";}
+  Array.from(source.options).forEach(o=>o.disabled=Boolean(o.value)&&o.value===target.value);
+  Array.from(target.options).forEach(o=>o.disabled=Boolean(o.value)&&o.value===source.value);
+  $("submitTransfer").disabled=!source.value||!target.value||source.value===target.value;
+}
+
+function renderHistory(groupId){
+  const ids=new Set(groupAccounts(groupId).map(a=>Number(a.id)));
+  const rows=state.transactions.filter(t=>ids.has(Number(t.account_id)));
+  const kindLabels={deposit:"Dépôt",withdrawal:"Retrait",transfer_in:"Virement reçu",transfer_out:"Virement envoyé"};
+  const filtered=rows.filter(t=>{
+    const a=state.accounts.find(x=>Number(x.id)===Number(t.account_id))||{};
+    const member=a.member_name||state.members.find(m=>Number(m.id)===Number(a.member_id))?.name||t.member_name||"";
+    const bank=a.bank_name||t.bank_name||"";
+    const number=a.account_number||t.account_number||"";
+    const date=String(t.created_at||"");
+    const amount=(Number(t.amount_cents||0)/100).toFixed(2);
+    return (! $("historyFilterDate").value||date.slice(0,10)===$("historyFilterDate").value)
+      && textMatch(a.name||"Compte",$("historyFilterAccount").value)
+      && (!$("historyFilterKind").value||t.kind===$("historyFilterKind").value)
+      && (!$("historyFilterAmount").value||Math.abs(Number(amount))===Math.abs(Number($("historyFilterAmount").value)).toFixed(2)*1)
+      && textMatch(t.note,$("historyFilterNote").value)
+      && textMatch(member,$("historyFilterMember").value)
+      && textMatch(bank,$("historyFilterBank").value)
+      && textMatch(number,$("historyFilterNumber").value);
+  });
+  $("historyList").innerHTML=filtered.length?filtered.map(t=>{
+    const a=state.accounts.find(x=>Number(x.id)===Number(t.account_id))||{};
+    const member=a.member_name||state.members.find(m=>Number(m.id)===Number(a.member_id))?.name||t.member_name||"";
+    const bank=a.bank_name||t.bank_name||"";
+    const number=a.account_number||t.account_number||"";
+    const details=[member,bank,number?`N° ${number}`:""].filter(Boolean).join(" · ");
+    const sign=Number(t.amount_cents)>=0?"+":"";
+    return `<tr><td>${escapeHtml(t.created_at||"")}</td><td>${escapeHtml(a.name||"Compte")}${details?`<span class="history-details">${escapeHtml(details)}</span>`:""}</td><td>${escapeHtml(kindLabels[t.kind]||t.kind||"")}</td><td class="${Number(t.amount_cents)>=0?"positive":"negative"}">${sign}${euro(t.amount_cents)}</td><td>${escapeHtml(t.note||"")}</td></tr>`;
+  }).join(""):'<tr><td colspan="5" class="empty">Aucune opération ne correspond aux filtres.</td></tr>';
+}
+function balanceClass(cents) {
+  return Number(cents || 0) < 0
+    ? "negative-balance"
+    : "positive-balance";
+}
+
+function renderArchived(){
+  const groups=state.groups.filter(g=>g.archived);
+  $("archivedList").innerHTML=groups.length?groups.map(g=>`<div class="account"><strong>${escapeHtml(g.name)}</strong>${g.description?`<p class="group-description">${escapeHtml(g.description)}</p>`:""}<div class="actions"><button data-restore="${g.id}">Restaurer le portefeuille</button></div></div>`).join(""):'<p class="empty">Aucun portefeuille archivé.</p>';
+}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+["filterProductType","filterAccountName","filterAccountNumber","filterBank","filterHoldingType","filterOwner"].forEach(id=>{
+  $(id).addEventListener("input",()=>{const g=currentGroup();if(g)renderAccountListOnly(g);});
+  $(id).addEventListener("change",()=>{const g=currentGroup();if(g)renderAccountListOnly(g);});
+});
+function renderAccountListOnly(group){
+  const filtered=getFilteredAccounts(groupAccounts(group.id));
+  $("accountList").innerHTML=filtered.length?filtered.map(a=>{
+    const owner=a.member_name?escapeHtml(a.member_name):"Compte commun",holding=a.account_type==="personal"?"Personnel":"Commun",product=a.product_type||a.name;
+    const hasCeiling = a.ceiling_cents !== null && a.ceiling_cents !== undefined;
+    const depositBlocked = hasCeiling && Number(a.balance_cents) >= Number(a.ceiling_cents);
+    return `<div class="account"><div class="account-top"><div><h3>${escapeHtml(a.name)}</h3><span class="tag">${escapeHtml(product)}</span><span class="tag">${holding}</span><span class="muted">${owner}</span>${a.bank_name?`<div class="muted">Banque : ${escapeHtml(a.bank_name)}</div>`:""}${a.account_number?`<div class="muted">Numéro de compte : ${escapeHtml(a.account_number)}</div>`:""}</div><div class="muted">Taux indicatif : ${Number(a.interest_rate||0).toLocaleString("fr-FR")}%</div></div><div class="balance ${balanceClass(a.balance_cents)}">${euro(a.balance_cents)}</div>${hasCeiling ? `<div class="muted">Plafond : ${euro(a.ceiling_cents)}</div>` : ""}<div class="actions"><button class="green" data-operation="deposit" data-id="${a.id}"
+  ${depositBlocked ? "disabled title='Plafond du compte atteint'" : ""}>
+  Dépôt
+</button><button class="secondary" data-operation="withdrawal" data-id="${a.id}">Retrait</button><button class="danger" data-delete-account="${a.id}" type="button">Supprimer le compte</button></div></div>`;
+  }).join(""):'<p class="empty">Aucun compte ne correspond aux filtres.</p>';
+}
+
+["historyFilterDate","historyFilterAccount","historyFilterKind","historyFilterAmount","historyFilterNote","historyFilterMember","historyFilterBank","historyFilterNumber"].forEach(id=>{
+  $(id).addEventListener("input",()=>{const g=currentGroup();if(g)renderHistory(g.id);});
+  $(id).addEventListener("change",()=>{const g=currentGroup();if(g)renderHistory(g.id);});
+});
+
+$("accountPreset").addEventListener("change",()=>{
+  const preset=$("accountPreset").value;
+  if(preset==="custom"){$("accountName").value="";$("accountName").focus();}else $("accountName").value=preset;
+});
+$("groupSelect").addEventListener("change",e=>{selectedGroup=e.target.value?Number(e.target.value):null;render();});
+$("groupSelectApp").addEventListener("change",e=>{selectedGroup=e.target.value?Number(e.target.value):null;render();});
+$("showArchived").addEventListener("click",()=>{archivedMode=!archivedMode;selectedGroup=null;render();});
+$("showArchivedApp").addEventListener("click",()=>{
+  archivedMode=!archivedMode;
+  selectedGroup=null;
+  render();
+});
+$("backHome").addEventListener("click",showWelcome);
+$("createGroupToggle").addEventListener("click",()=>{$("welcomeCreatePanel").classList.toggle("hidden");if(!$("welcomeCreatePanel").classList.contains("hidden"))$("welcomeGroupName").focus();});
+$("cancelCreateGroup").addEventListener("click",()=>{$("welcomeCreatePanel").classList.add("hidden");$("welcomeGroupName").value="";$("welcomeGroupDescription").value="";});
+
+$("welcomeGroupForm").addEventListener("submit",async e=>{
+  e.preventDefault();const name=$("welcomeGroupName").value.trim(),description=$("welcomeGroupDescription").value.trim();
+  if(!name)return message("Saisissez un nom de portefeuille.","error");
+  try{const result=await api("/api/groups","POST",{name,description});$("welcomeGroupName").value="";$("welcomeGroupDescription").value="";$("welcomeCreatePanel").classList.add("hidden");archivedMode=false;selectedGroup=result.id;await refresh();message("Portefeuille créé.");}catch(error){message(error.message,"error");}
+});
+$("editDescriptionButton").addEventListener("click",()=>{const g=currentGroup();if(!g)return;$("editGroupDescription").value=g.description||"";$("descriptionForm").classList.remove("hidden");$("editDescriptionButton").classList.add("hidden");$("editGroupDescription").focus();});
+$("cancelDescription").addEventListener("click",()=>{$("descriptionForm").classList.add("hidden");$("editDescriptionButton").classList.remove("hidden");});
+$("descriptionForm").addEventListener("submit",async e=>{
+  e.preventDefault();const g=currentGroup();if(!g)return;const description=$("editGroupDescription").value.trim();
+  try{await api("/api/groups/"+g.id,"PATCH",{description});await refresh();message("Description du portefeuille mise à jour.");}catch(error){message(error.message,"error");}
+});
+$("accountType").addEventListener("change",()=>$("ownerField").classList.toggle("hidden",$("accountType").value==="shared"));
+
+$("memberForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  $("memberError").textContent = "";
+
+  if (!currentGroup()) {
+    $("memberError").textContent = "Créez ou choisissez un portefeuille.";
+    return;
+  }
+
+  const name = $("memberName").value.trim();
+
+  if (!name) {
+    $("memberError").textContent = "Saisissez le nom du membre.";
+    return;
+  }
+
+  try {
+    await api("/api/members", "POST", {
+      group_id: currentGroup().id,
+      name,
+      description: $("memberDescription").value.trim()
+    });
+
+    $("memberName").value = "";
+    $("memberDescription").value = "";
+
+    await refresh();
+
+    message("Membre ajouté.");
+
+  } catch (error) {
+    $("memberError").textContent = error.message;
+  }
+});
+
+$("accountForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!currentGroup())return message("Choisissez un portefeuille.","error");
+  const name=$("accountName").value.trim(),type=$("accountType").value,initialDeposit=Number($("initialDeposit").value||0),interestRate=Number($("interestRate").value||0);
+  if(!name)return message("Saisissez un nom pour le compte.","error");
+  if(!Number.isFinite(initialDeposit)||initialDeposit<0)return message("Le versement initial doit être un montant positif ou nul.","error");
+  if(!Number.isFinite(interestRate)||interestRate<0||interestRate>100)return message("Le taux annuel doit être compris entre 0 et 100 %.","error");
+  if(type==="personal"&&!$("accountOwner").value)return message("Ajoutez d'abord un membre pour créer un compte personnel.","error");
+  try{
+    const ceilingValue = $("accountCeiling").value;
+const ceiling = ceilingValue === "" ? null : Number(ceilingValue);
+
+if (ceiling !== null && (!Number.isFinite(ceiling) || ceiling < 0)) {
+  return message("Le plafond doit être un montant positif ou nul.", "error");
+}
+
+if (ceiling !== null && initialDeposit > ceiling) {
+  return message("Le versement initial dépasse le plafond du compte.", "error");
+}
+
+await api("/api/accounts","POST",{
+  group_id:currentGroup().id,
+  name,
+  product_type:$("accountPreset").value==="custom"?"Autre":$("accountPreset").value,
+  account_type:type,
+  member_id:type==="personal"?Number($("accountOwner").value):null,
+  interest_rate:interestRate,
+  initial_deposit:initialDeposit,
+  account_number:$("accountNumber").value.trim(),
+  bank_name:$("bankName").value.trim(),
+  ceiling:ceiling
+});
+    $("accountPreset").value="Livret A";$("accountName").value="Livret A";$("accountType").value="personal";$("interestRate").value="0";$("initialDeposit").value="0";$("accountCeiling").value="";$("accountNumber").value="";$("bankName").value="";$("ownerField").classList.remove("hidden");
+    await refresh();message("Compte créé.");
+  }catch(error){message(error.message,"error");}
+});
+
+$("memberList").addEventListener("click",async e=>{
+  const filterButton=e.target.closest("button[data-filter-member]");
+  if(filterButton){
+    const group=currentGroup();
+    if(!group)return;
+    $("filterOwner").value=String(filterButton.dataset.filterMember);
+    const accountPanel=$("accountSectionTitle").closest("section.panel");
+    if(accountPanel){
+      const body=accountPanel.querySelector(":scope > .panel-body");
+      const toggle=accountPanel.querySelector(":scope > .panel-heading .collapse-toggle");
+      if(body && body.hidden){
+        body.hidden=false;
+        accountPanel.classList.remove("is-collapsed");
+        if(toggle){
+          const symbol=toggle.querySelector(".collapse-symbol");
+          const label=toggle.querySelector("span:last-child");
+          if(symbol)symbol.textContent="−";
+          if(label)label.textContent="Réduire";
+          toggle.setAttribute("aria-expanded","true");
+        }
+      }
+    }
+    renderAccountListOnly(group);
+    $("accountSectionTitle").scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+  const button=e.target.closest("button[data-delete-member]");if(!button||button.disabled)return;
+  const id=Number(button.dataset.deleteMember),member=state.members.find(m=>Number(m.id)===id),count=state.accounts.filter(a=>Number(a.member_id)===id).length;
+  if(count>0)return message("Impossible de supprimer ce membre : il possède encore des comptes.","error");
+  if(!confirm("Supprimer le membre « "+(member?.name||"")+" » ?"))return;
+  try{await api("/api/members/"+id,"DELETE");await refresh();message("Membre supprimé.");}catch(error){message(error.message,"error");}
+});
+
+$("accountList").addEventListener("click",async e=>{
+  const del=e.target.closest("button[data-delete-account]");
+  if(del){const id=Number(del.dataset.deleteAccount),account=state.accounts.find(a=>Number(a.id)===id);if(!confirm("Supprimer le compte « "+(account?.name||"")+" » et tout son historique associé ? Cette action est définitive."))return;
+    try{await api("/api/accounts/"+id,"DELETE");await refresh();message("Compte et historique associé supprimés.");}catch(error){message(error.message,"error");}return;}
+  const button=e.target.closest("button[data-operation]");if(!button)return;
+  const kind=button.dataset.operation,id=Number(button.dataset.id);
+  const raw=prompt(kind==="deposit"?"Montant du dépôt en euros :":"Montant du retrait en euros :");if(raw===null)return;
+  const amount=Number(raw.replace(",","."));if(!Number.isFinite(amount)||amount<=0)return message("Saisis un montant positif valide.","error");
+  const note=prompt("Motif de l'opération (facultatif) :")||"";
+  try{await api("/api/transactions","POST",{account_id:id,kind,amount,note});await refresh();message(kind==="deposit"?"Dépôt enregistré.":"Retrait enregistré.");}catch(error){message(error.message,"error");}
+});
+
+$("sourceAccount").addEventListener("change",e=>updateTransferSelectionOptions(e.target));
+$("targetAccount").addEventListener("change",e=>updateTransferSelectionOptions(e.target));
+$("transferForm").addEventListener("submit",async e=>{
+  e.preventDefault();const g=currentGroup();if(!g)return message("Choisissez un portefeuille.","error");
+  const source=Number($("sourceAccount").value),target=Number($("targetAccount").value),amount=Number($("transferAmount").value);
+  if(!source||!target)return message("Choisis les deux comptes.","error");
+  const sourceAccount=state.accounts.find(a=>Number(a.id)===source);
+  if(!sourceAccount||Number(sourceAccount.group_id)!==Number(g.id))return message("Le compte de départ doit appartenir au portefeuille sélectionné.","error");
+  if(source===target)return message("Les comptes doivent être différents.","error");
+  if(!Number.isFinite(amount)||amount<=0)return message("Montant invalide.","error");
+  if(!confirm("Confirmer ce virement de "+euro(Math.round(amount*100))+" ?"))return;
+  try{await api("/api/transfers","POST",{source_account_id:source,target_account_id:target,amount,note:$("transferNote").value.trim()});$("transferAmount").value="";$("transferNote").value="";await refresh();message("Virement effectué.");}catch(error){message(error.message,"error");}
+});
+
+$("archiveButton").addEventListener("click",async()=>{
+  const g=currentGroup();if(!g)return;if(!confirm("Archiver le portefeuille « "+g.name+" » ? Son historique sera conservé."))return;
+  try{await api("/api/groups/"+g.id,"PATCH",{archived:true});selectedGroup=null;await refresh();message("Portefeuille archivé.");}catch(error){message(error.message,"error");}
+});
+$("deleteGroupButton").addEventListener("click",async()=>{
+  const g=currentGroup();
+  if(!g)return;
+  const accountCount=groupAccounts(g.id).length;
+  const memberCount=groupMembers(g.id).length;
+  const warning="Supprimer définitivement le portefeuille « "+g.name+" » ?\n\n"+
+    accountCount+" compte(s) et "+memberCount+" membre(s) seront également supprimés, ainsi que l'historique associé.\n"+
+    "Cette action est irréversible. Il est conseillé de créer une sauvegarde avant.";
+  if(!confirm(warning))return;
+  if(!confirm("Dernière confirmation : supprimer définitivement « "+g.name+" » ?"))return;
+  try{
+    await api("/api/groups/"+g.id,"DELETE");
+    selectedGroup=null;
+    await refresh();
+    message("Portefeuille et données associées supprimés.");
+  }catch(error){
+    message(error.message,"error");
+  }
+});
+$("archivedList").addEventListener("click",async e=>{
+  const button=e.target.closest("button[data-restore]");if(!button)return;
+  try{await api("/api/groups/"+button.dataset.restore,"PATCH",{archived:false});archivedMode=false;selectedGroup=Number(button.dataset.restore);await refresh();message("Portefeuille restauré.");}catch(error){message(error.message,"error");}
+});
+
+$("backupButton").addEventListener("click", async () => {
+  const button = $("backupButton");
+  const status = $("backupStatus");
+
+  if (!confirm("Créer une sauvegarde de Mon Épargne maintenant ?")) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Sauvegarde en cours...";
+  status.textContent = "Création de la sauvegarde...";
+
+  try {
+    const result = await api("/api/backup", "POST", {});
+
+    status.textContent =
+      "Dernière sauvegarde réussie : " +
+      new Date().toLocaleString("fr-FR") +
+      " — " + result.file;
+
+    message("Sauvegarde réalisée avec succès.");
+    await refreshBackups();
+  } catch (error) {
+    status.textContent = "Échec de la sauvegarde : " + error.message;
+    message("Impossible de créer la sauvegarde.", "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sauvegarder maintenant";
+  }
+});
+
+async function refreshBackups() {
+  const list = $("backupList");
+
+  try {
+    const result = await api("/api/backups");
+
+    list.innerHTML = "";
+
+    if (!result.backups || result.backups.length === 0) {
+      list.textContent = "Aucune sauvegarde disponible.";
+      return;
+    }
+
+   result.backups.forEach(backup => {
+  const item = document.createElement("div");
+  item.style.marginBottom = "12px";
+  item.style.padding = "10px";
+  item.style.border = "1px solid #ccc";
+  item.style.borderRadius = "8px";
+
+  const name = document.createElement("p");
+  name.textContent = backup.filename;
+
+  const downloadButton = document.createElement("button");
+  downloadButton.type = "button";
+  downloadButton.textContent = "Télécharger";
+
+  downloadButton.addEventListener("click", () => {
+    const link = document.createElement("a");
+    link.href = "api/backups/download/" + encodeURIComponent(backup.filename);
+    link.download = backup.filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  });
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Restaurer";
+
+  button.addEventListener("click", async () => {
+    if (!confirm(
+      "Attention : cette restauration va remplacer tes données actuelles.\n\n" +
+      "Une sauvegarde de sécurité sera créée automatiquement avant.\n\n" +
+      "Confirmer la restauration de " + backup.filename + " ?"
+    )) {
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Restauration en cours...";
+
+    try {
+      await api("/api/restore", "POST", {
+        filename: backup.filename
+      });
+
+      message("Sauvegarde restaurée avec succès.");
+
+      await refresh();
+      await refreshBackups();
+
+    } catch (error) {
+      message("Erreur lors de la restauration : " + error.message, "error");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Restaurer";
+    }
+  });
+
+  // Bouton Supprimer
+  const deleteButton = document.createElement("button");
+  deleteButton.type = "button";
+  deleteButton.className = "danger";
+  deleteButton.textContent = "Supprimer";
+
+  deleteButton.addEventListener("click", async () => {
+    if (!confirm("Supprimer définitivement la sauvegarde « " + backup.filename + " » ?")) {
+      return;
+    }
+
+    deleteButton.disabled = true;
+    deleteButton.textContent = "Suppression...";
+
+    try {
+      await api("/api/backups/" + encodeURIComponent(backup.filename), "DELETE");
+      message("Sauvegarde supprimée.");
+      await refreshBackups();
+    } catch (error) {
+      message("Erreur lors de la suppression : " + error.message, "error");
+    } finally {
+      deleteButton.disabled = false;
+      deleteButton.textContent = "Supprimer";
+    }
+  });
+  
+  const buttonsContainer = document.createElement("div");
+buttonsContainer.style.display = "flex";
+buttonsContainer.style.flexWrap = "wrap";
+buttonsContainer.style.gap = "12px";
+
+buttonsContainer.appendChild(downloadButton);
+buttonsContainer.appendChild(button);
+buttonsContainer.appendChild(deleteButton);
+  item.appendChild(name);
+item.appendChild(buttonsContainer);
+list.appendChild(item);
+  
+  
+});
+
+  } catch (error) {
+    list.textContent = "Impossible de charger les sauvegardes : " + error.message;
+  }
+}
+
+setupCollapsiblePanels();
+showWelcome();
+refresh();
+refreshBackups();
+
+</script>
+</body>
+</html>

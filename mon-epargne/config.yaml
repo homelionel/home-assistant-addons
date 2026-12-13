@@ -1,0 +1,51 @@
+name: Mon Épargne
+version: "1.0.0"
+slug: mon_epargne
+description: Gestion locale de portefeuille, membres et comptes d'épargne.
+startup: application
+boot: auto
+init: false
+
+arch:
+  - amd64
+  - aarch64
+
+image: "lionelmeunier1/mon-epargne"
+
+ingress: true
+ingress_port: 8099
+panel_admin: false
+panel_icon: mdi:wallet
+panel_title: Mon Épargne
+
+map:
+  - data:rw
+
+services:
+  - mqtt:want
+
+options:
+  session_timeout: 60
+  backup_enabled: true
+  backup_retention: 30
+  automatic_backup: true
+  backup_frequency: daily
+  pin_code: ""
+
+  ha_sensors_enabled: false
+  mqtt_topic_prefix: "mon_epargne"
+  mask_account_number: true
+
+schema:
+  session_timeout: "int(5,1440)"
+  backup_enabled: bool
+  backup_retention: "int(1,365)"
+  automatic_backup: bool
+  backup_frequency: "list(daily|weekly|monthly)"
+  pin_code: password
+
+  ha_sensors_enabled: bool
+  mqtt_topic_prefix: "str(1,128)"
+  mask_account_number: bool
+
+url: "https://github.com/homelionel/mon-epargne-ha"

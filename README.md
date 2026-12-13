@@ -19,7 +19,12 @@ développées pour Home Assistant.
 
 ## Applications disponibles
 
-Les applications seront présentées ici.
+ Application | Description |
+|---|---|
+| **Mon Épargne** | Gestion et suivi de mon épargne |
+| **Ma cave à vin** | Gestion et suivi de ma cave à vin |
+
+D'autres applications pourront être ajoutées ultérieurement.
 
 ## Support
 

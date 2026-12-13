@@ -3,12 +3,6 @@
 [![Supports aarch64](https://img.shields.io/badge/aarch64-yes-green.svg)](https://www.home-assistant.io/)
 [![Supports amd64](https://img.shields.io/badge/amd64-yes-green.svg)](https://www.home-assistant.io/)
 
-
-[![Release](https://img.shields.io/badge/version-v1.0.0-blue.svg)](https://github.com/homelionel/mon-epargne-ha/releases)
-[![Project Stage](https://img.shields.io/badge/project%20stage-experimental-yellow.svg)](https://github.com/homelionel/mon-epargne-ha)
-[![Project Maintenance](https://img.shields.io/maintenance/yes/2026.svg)](https://github.com/homelionel/mon-epargne-ha)
-
-
 Mon Épargne permet de centraliser la gestion de portefeuilles d'épargne, des membres qui les composent et de leurs comptes.
 
 L'application est conçue pour être accessible depuis Home Assistant, via son panneau latéral, grâce à l'interface intégrée (Ingress).

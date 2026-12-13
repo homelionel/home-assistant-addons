@@ -20,7 +20,7 @@ L'installation de cet add-on est simple et ne présente aucune différence parti
 
 1. **Ajouter le dépôt d'add-ons** à votre instance Home Assistant. Pour cela, rendez-vous dans la boutique des add-ons (menu en haut à droite), ou cliquez sur le bouton ci-dessous si vous avez configuré votre instance Home Assistant.
 
-   [![Ajouter le dépôt à Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https://github.com/homelionel/mon-epargne-ha)
+[Ajouter le dépôt à Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https://github.com/homelionel/home-assistant-addons) ([image](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg))
 
 2. **Installer l'add-on** depuis la boutique Home Assistant.
 

@@ -48,4 +48,4 @@ schema:
   mqtt_topic_prefix: "str(1,128)"
   mask_account_number: bool
 
-url: "https://github.com/homelionel/mon-epargne-ha"
+url: "https://github.com/homelionel/home-assistant-addons"

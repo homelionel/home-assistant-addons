@@ -43,5 +43,5 @@ schema:
   backup_frequency: list(daily|weekly|monthly)
   mqtt_sensors_enabled: bool
   
-url: "https://github.com/homelionel/cave-a-vin-ha"
+url: "https://github.com/homelionel/home-assistant-addons"
   

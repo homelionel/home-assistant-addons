@@ -15,7 +15,10 @@ développées pour Home Assistant.
 3. Ouvrir la boutique d'applications.
 4. Cliquer sur les trois points en haut à droite.
 5. Sélectionner Dépôts.
-6. Ajouter l'adresse de ce dépôt GitHub.
+6. Ajouter l'adresse de ce dépôt 
+
+https://github.com/homelionel/home-assistant-addons
+
 
 ## Applications disponibles
 
